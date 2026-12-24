@@ -18,10 +18,10 @@ import {
   Layers,
   Sparkles,
 } from "lucide-react";
-import type { ReconDashboardResponse } from "../lib/api";
+import type { MineralsDashboardResponse } from "../lib/api";
 import { fmtNumber, fmtRel } from "../lib/format";
 
-export function DashboardReconPage({ data }: { data: ReconDashboardResponse }) {
+export function DashboardMineralsPage({ data }: { data: MineralsDashboardResponse }) {
   const k = data.kpis;
   const resolvedPct = k.parcel_refs_total
     ? (k.resolved_refs / k.parcel_refs_total) * 100
@@ -333,7 +333,7 @@ export function DashboardReconPage({ data }: { data: ReconDashboardResponse }) {
   );
 }
 
-function Hero({ k }: { k: ReconDashboardResponse["kpis"] }) {
+function Hero({ k }: { k: MineralsDashboardResponse["kpis"] }) {
   return (
     <div className="relative overflow-hidden rounded-2xl border border-[color:var(--color-line)] bg-gradient-to-br from-[color:var(--color-surface)] to-[#0d0f17] p-8">
       <div className="grid-tile pointer-events-none absolute inset-0 opacity-60" />

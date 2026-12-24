@@ -23,10 +23,10 @@ import {
   useDashboard,
   type DashboardResponse,
   type KnowledgeDashboardResponse,
-  type ReconDashboardResponse,
+  type MineralsDashboardResponse,
 } from "../lib/api";
 import { colorForType, fmtMoney, fmtNumber, fmtRel } from "../lib/format";
-import { DashboardReconPage } from "./DashboardReconPage";
+import { DashboardMineralsPage } from "./DashboardMineralsPage";
 import { DashboardKnowledgePage } from "./DashboardKnowledgePage";
 
 export function DashboardPage() {
@@ -50,8 +50,8 @@ export function DashboardPage() {
   }
   if (!dash.data || !cat.data) return <SkeletonGrid />;
 
-  if (dash.data.kind === "recon") {
-    return <DashboardReconPage data={dash.data as ReconDashboardResponse} />;
+  if (dash.data.kind === "minerals") {
+    return <DashboardMineralsPage data={dash.data as MineralsDashboardResponse} />;
   }
   if (dash.data.kind === "knowledge") {
     return (

@@ -166,8 +166,8 @@ Represents a user or trusted admin decision that changes how a source should be 
   "confirmed_by": "casey",
   "confirmed_at": "2026-06-03T18:30:00Z",
   "purpose": "Track general operational coordination for BLT.",
-  "allowed_context_ids": ["recon_ops", "ai_tooling"],
-  "default_context_ids": ["recon_ops"],
+  "allowed_context_ids": ["field_ops", "ai_tooling"],
+  "default_context_ids": ["field_ops"],
   "never_infer": [
     "Do not infer employment or ownership from channel participation."
   ]

@@ -39,7 +39,7 @@ import {
   fetchNodeDetail,
   fetchNodeKnowledge,
   fetchQuoteTimeline,
-  fetchReconKpis,
+  fetchMineralsKpis,
   fetchRecentEvents,
   fetchTopClients,
   fetchTopLessees,
@@ -643,10 +643,10 @@ app.get("/api/catalog", async (c) => {
 app.get("/api/dashboard", async (c) => {
   const sql = sqlFor(c.get("instance"));
   const catalog = await fetchCatalog(sql);
-  const isRecon = !!catalog.node_types["parcel"];
-  if (isRecon) {
+  const isMinerals = !!catalog.node_types["parcel"];
+  if (isMinerals) {
     const [kpis, owners, lessees, counties, extraction, recent] = await Promise.all([
-      fetchReconKpis(sql),
+      fetchMineralsKpis(sql),
       fetchTopOwners(sql, 10),
       fetchTopLessees(sql, 10),
       fetchCountyRollup(sql, 12),
@@ -654,7 +654,7 @@ app.get("/api/dashboard", async (c) => {
       fetchRecentEvents(sql, 12),
     ]);
     return c.json({
-      kind: "recon",
+      kind: "minerals",
       catalog,
       kpis,
       topOwners: owners,
@@ -676,7 +676,7 @@ app.get("/api/dashboard", async (c) => {
   }
 
   // Generic knowledge-graph shape: people↔events, accumulated + superseded
-  // facts, disputes. Works for any instance that isn't recon/quote-specific.
+  // facts, disputes. Works for any instance that isn't minerals/quote-specific.
   const [kpis, topParticipants, timeline, composition, topSubjects, supersessions, disputes, recent] =
     await Promise.all([
       fetchKnowledgeKpis(sql),
