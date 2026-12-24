@@ -645,6 +645,10 @@ app.get("/api/dashboard", async (c) => {
   const catalog = await fetchCatalog(sql);
   const isMinerals = !!catalog.node_types["parcel"];
   if (isMinerals) {
+    // A page loaded before `kind: "minerals"` existed would render the wrong dashboard and crash.
+    if (!c.req.query("minerals")) {
+      return c.json({ error: "The admin was updated. Reload this page." }, 409);
+    }
     const [kpis, owners, lessees, counties, extraction, recent] = await Promise.all([
       fetchMineralsKpis(sql),
       fetchTopOwners(sql, 10),

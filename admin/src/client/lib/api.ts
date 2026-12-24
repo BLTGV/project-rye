@@ -29,7 +29,7 @@ export function useDashboard() {
     queryKey: ["dashboard", current],
     queryFn: () =>
       get<DashboardResponse | MineralsDashboardResponse | KnowledgeDashboardResponse>(
-        `${BASE}/dashboard`,
+        `${BASE}/dashboard?minerals=1`,
         current
       ),
     enabled: !!current,
