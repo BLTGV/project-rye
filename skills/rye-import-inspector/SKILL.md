@@ -50,14 +50,14 @@ Use a small JSON object for process facts that are not already present in mapped
 
 ```json
 {
-  "run_id": "recon-aco-update:example",
+  "run_id": "contact-update:example",
   "source_reference": "https://...",
   "source_sha1": "abc123",
-  "target_tables": ["acquisition_opportunity"],
+  "target_tables": ["contact"],
   "operation_types": ["update"],
   "approval": { "status": "approved", "approved_by": "Casey", "approved_at": "2026-05-16T12:00:00Z" },
-  "rye": { "audit_ndjson": "/tmp/recon-rye-audit.ndjson", "committed": true, "run_id": "recon-aco-update:example" },
-  "touched_ids": { "acquisition_opportunity": [102238] },
+  "rye": { "audit_ndjson": "/tmp/example-rye-audit.ndjson", "committed": true, "run_id": "contact-update:example" },
+  "touched_ids": { "contact": [1001] },
   "verification": { "readback": true, "idempotency": true }
 }
 ```

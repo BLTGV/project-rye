@@ -28,8 +28,8 @@ export function useDashboard() {
   return useQuery({
     queryKey: ["dashboard", current],
     queryFn: () =>
-      get<DashboardResponse | ReconDashboardResponse | KnowledgeDashboardResponse>(
-        `${BASE}/dashboard`,
+      get<DashboardResponse | MineralsDashboardResponse | KnowledgeDashboardResponse>(
+        `${BASE}/dashboard?minerals=1`,
         current
       ),
     enabled: !!current,
@@ -427,8 +427,8 @@ export interface DashboardResponse {
   recent: EventRow[];
 }
 
-export interface ReconDashboardResponse {
-  kind: "recon";
+export interface MineralsDashboardResponse {
+  kind: "minerals";
   catalog: CatalogResponse;
   kpis: {
     parcels_total: number;

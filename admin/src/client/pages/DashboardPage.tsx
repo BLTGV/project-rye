@@ -23,10 +23,10 @@ import {
   useDashboard,
   type DashboardResponse,
   type KnowledgeDashboardResponse,
-  type ReconDashboardResponse,
+  type MineralsDashboardResponse,
 } from "../lib/api";
 import { colorForType, fmtMoney, fmtNumber, fmtRel } from "../lib/format";
-import { DashboardReconPage } from "./DashboardReconPage";
+import { DashboardMineralsPage } from "./DashboardMineralsPage";
 import { DashboardKnowledgePage } from "./DashboardKnowledgePage";
 
 export function DashboardPage() {
@@ -50,8 +50,9 @@ export function DashboardPage() {
   }
   if (!dash.data || !cat.data) return <SkeletonGrid />;
 
-  if (dash.data.kind === "recon") {
-    return <DashboardReconPage data={dash.data as ReconDashboardResponse} />;
+  // Match on the data, not `kind`: a rolled-back server sends an older name for this dashboard.
+  if ("topOwners" in dash.data) {
+    return <DashboardMineralsPage data={dash.data as MineralsDashboardResponse} />;
   }
   if (dash.data.kind === "knowledge") {
     return (

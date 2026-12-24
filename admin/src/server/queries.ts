@@ -3671,10 +3671,10 @@ export async function acceptPmMilestonePlanCandidate(
 }
 
 // ---------------------------------------------------------------------------
-// Recon (mineral-rights) specific aggregates
+// Mineral-rights specific aggregates
 // ---------------------------------------------------------------------------
 
-export interface ReconKpis {
+export interface MineralsKpis {
   parcels_total: number;
   documents_total: number;
   pages_total: number;
@@ -3687,7 +3687,7 @@ export interface ReconKpis {
   net_acres_under_mgmt: number;
 }
 
-export async function fetchReconKpis(sql: Sql): Promise<ReconKpis> {
+export async function fetchMineralsKpis(sql: Sql): Promise<MineralsKpis> {
   const rows = await ryeQuery(
     sql,
       `SELECT
@@ -3709,7 +3709,7 @@ export async function fetchReconKpis(sql: Sql): Promise<ReconKpis> {
            WHERE assertion_type='mineral_ownership'),0)::float AS net_acres_under_mgmt
        FROM cfg`
   );
-  return rows[0] as unknown as ReconKpis;
+  return rows[0] as unknown as MineralsKpis;
 }
 
 export async function fetchTopOwners(sql: Sql, limit = 10) {
