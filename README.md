@@ -195,3 +195,7 @@ Skill folders are under `skills/`:
 - `rye-pattern-library`
 - `rye-source-context-intake`
 - `rye-tabular-intake`
+
+## License
+
+Rye is released under the [MIT License](LICENSE).
