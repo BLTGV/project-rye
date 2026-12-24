@@ -50,7 +50,8 @@ export function DashboardPage() {
   }
   if (!dash.data || !cat.data) return <SkeletonGrid />;
 
-  if (dash.data.kind === "minerals") {
+  // Match on the data, not `kind`: a rolled-back server sends an older name for this dashboard.
+  if ("topOwners" in dash.data) {
     return <DashboardMineralsPage data={dash.data as MineralsDashboardResponse} />;
   }
   if (dash.data.kind === "knowledge") {
